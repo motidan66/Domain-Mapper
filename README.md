@@ -1,6 +1,7 @@
 
 ### 2. Domain-Mapper — Active Directory & Network Audit
-```markdown
+
+markdown
 # Domain-Mapper — Tiered Active Directory & Network Audit
 
 An interactive Bash automation tool for mapping Active Directory networks, enumerating domain services and accounts, testing weak credentials, and compiling run results into a PDF report across three progressive operation levels.
@@ -19,5 +20,5 @@ An interactive Bash automation tool for mapping Active Directory networks, enume
 * **Reporting & Utilities:** `enscript`, `ps2pdf`, `figlet`
 
 ## Usage
-```bash
+bash
 sudo ./ns.sh
