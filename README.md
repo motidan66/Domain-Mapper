@@ -1,5 +1,3 @@
-### Domain-Mapper
-
 # Domain-Mapper
 
 Automated Active Directory network mapping, enumeration, and assessment workflow built for the Network Security (ZX305) final project at Cyberium Simulator.
