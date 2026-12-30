@@ -1,42 +1,23 @@
-### 2. `Domain-Mapper` — Active Directory & Network Mapping
+
+### 2. Domain-Mapper — Active Directory & Network Audit
 ```markdown
-# Domain-Mapper — Tiered Active Directory & Network Audit Tool
+# Domain-Mapper — Tiered Active Directory & Network Audit
 
-A modular Bash automation script that scans a domain network, enumerates Active Directory infrastructure and accounts, tests for weak credentials, and compiles a unified PDF report across three progressive operation levels.
+An interactive Bash automation tool for mapping Active Directory networks, enumerating domain services and accounts, testing weak credentials, and compiling run results into a PDF report across three progressive operation levels.
 
-## Operation Levels
-Each level automatically includes everything from the levels below it:
-
-| Level | Scanning | Enumeration | Exploitation |
-| :--- | :--- | :--- | :--- |
-| **[1] Basic** | Basic Nmap scan | Identify services, locate the Domain Controller (Kerberos/LDAP) & DHCP server (`dhcp-discover`) | Run Nmap NSE `--script vuln` checks (e.g., MS17-010 / CVE-2017-0143) |
-| **[2] Intermediate** | Full TCP port scan (`-p-`) | List hosts running FTP, SSH, SMB, WinRM, LDAP, and RDP; enumerate SMB shares (`smb-enum-shares`) + 3 domain NSE scripts | Password spraying against domain users via CrackMapExec/NetExec (built-in or custom user/password lists) |
-| **[3] Advanced** | Full TCP + UDP port scan | Enumerate Domain Users, Groups, Shares, Password Policy, Disabled accounts, `PasswordNeverExpires` accounts, and Domain Admins | AS-REP roasting to extract Kerberos hashes and crack them with John the Ripper (built-in list or `rockyou.txt`) |
+## What It Does
+1. **Scope & Credential Input:** Validates the target CIDR range, records the domain name and optional AD credentials, and selects a password list (falling back to `rockyou.txt`).
+2. **Tiered Network Scanning (`nmap`):** Progresses from a baseline scan to full TCP (`-p-`) and UDP port discovery, with each level executing all lower tiers automatically.
+3. **Service & AD Enumeration:** Identifies key services, locates the Domain Controller and DHCP server (`dhcp-discover`), lists SMB shares and NSE findings, and—when AD credentials are provided—enumerates users, groups, password policy, disabled/`PasswordNeverExpires` accounts, and Domain Admins.
+4. **Credential & Vulnerability Checks:** Runs Nmap NSE vulnerability scripts, password spraying (built-in or custom lists), and Kerberos AS-REP roasting with cracking via John the Ripper.
+5. **Summary & PDF Reporting:** Prints a **KEY FINDINGS** summary at the end of each run and exports the collected output into a PDF report (`enscript`, `ps2pdf`).
 
 ## Tools & Technologies
 * **Core:** Bash, PowerShell (via CrackMapExec `-X`)
 * **Scanning & Enumeration:** `nmap` (NSE scripts), `crackmapexec` / `netexec`
 * **Credential Auditing:** `john` (John the Ripper), Kerberos AS-REP roasting
-* **Reporting:** Text-to-PDF export (`enscript`, `ps2pdf`)
+* **Reporting & Utilities:** `enscript`, `ps2pdf`, `figlet`
 
 ## Usage
 ```bash
 sudo ./ns.sh
-Enter the target CIDR range (e.g., 192.168.202.0/24), domain name (e.g., netsec.local), and optional AD credentials.
-
-Select an operation level: 1 (Basic), 2 (Intermediate), or 3 (Advanced).
-
-Select the target host from the discovered list.
-
-Review the terminal KEY FINDINGS summary and the generated PDF report inside reports_<HH:MM>/.
-
-Sample Output Highlights
-Automatic Key Findings executive summary at the end of every run
-
-Full PDF report combining scan logs, enumerated AD tables, password policy, and credential audit findings
-
-Project Report
-See Domain-Mapper.pdf for full demonstrations of Basic, Intermediate, and Advanced runs.
-
-Disclaimer & Scope
-Created strictly for authorized, isolated lab networks. Never run against networks or domains without explicit written permission.
