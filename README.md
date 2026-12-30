@@ -1,24 +1,33 @@
 
-### 2. Domain-Mapper — Active Directory & Network Audit
+# Checker
 
-markdown
-# Domain-Mapper — Tiered Active Directory & Network Audit
-
-An interactive Bash automation tool for mapping Active Directory networks, enumerating domain services and accounts, testing weak credentials, and compiling run results into a PDF report across three progressive operation levels.
+Controlled attack simulation and logging script in Bash built for the SOC Analyst (NX220) final project at Cyberium Simulator.
 
 ## What It Does
-1. **Scope & Credential Input:** Validates the target CIDR range, records the domain name and optional AD credentials, and selects a password list (falling back to `rockyou.txt`).
-2. **Tiered Network Scanning (`nmap`):** Progresses from a baseline scan to full TCP (`-p-`) and UDP port discovery, with each level executing all lower tiers automatically.
-3. **Service & AD Enumeration:** Identifies key services, locates the Domain Controller and DHCP server (`dhcp-discover`), lists SMB shares and NSE findings, and—when AD credentials are provided—enumerates users, groups, password policy, disabled/`PasswordNeverExpires` accounts, and Domain Admins.
-4. **Credential & Vulnerability Checks:** Runs Nmap NSE vulnerability scripts, password spraying (built-in or custom lists), and Kerberos AS-REP roasting with cracking via John the Ripper.
-5. **Summary & PDF Reporting:** Prints a **KEY FINDINGS** summary at the end of each run and exports the collected output into a PDF report (`enscript`, `ps2pdf`).
 
-## Tools & Technologies
-* **Core:** Bash, PowerShell (via CrackMapExec `-X`)
-* **Scanning & Enumeration:** `nmap` (NSE scripts), `crackmapexec` / `netexec`
-* **Credential Auditing:** `john` (John the Ripper), Kerberos AS-REP roasting
-* **Reporting & Utilities:** `enscript`, `ps2pdf`, `figlet`
+- Scans a target lab network range and lists discovered live hosts.
+- Lets the user select a target host and attack module—or pick randomly—with validation and error handling.
+- Supports three attack modules:
+  - SYN Flood (DoS) via `hping3`
+  - ARP Poisoning (MITM) via `arpspoof` (restoring/disabling IP forwarding and re-arping on cleanup)
+  - Ping Flood (DoS) via `hping3`
+- Logs each run to `/var/log` (`syn.log`, `ping.log`, etc.) with attack type, timestamp, target IP, and tool output, and offers an option to view the log.
+
+## Tools & Stack
+
+- Bash
+- Nmap
+- hping3
+- arpspoof
 
 ## Usage
+
 bash
-sudo ./ns.sh
+sudo ./checker.sh
+
+Provide the lab subnet, choose or randomize the host and attack type, and optionally inspect the generated log.
+
+Project Report & Scope
+Full write-up and sanitized screenshots: Checker.pdf (script access per repo/course rules).
+
+Intended strictly for authorized, isolated lab networks to test SOC detection and logging.
